@@ -25,6 +25,17 @@
 import Foundation
 import SwiftUI
 
+enum AppStyle {
+    static let buttonBackground = LinearGradient(
+        colors: [
+            Color(.sRGB, red: 70.0 / 255, green: 56.0 / 255, blue: 171.0 / 255, opacity: 1),
+            Color(.sRGB, red: 22.0 / 255, green: 7.0 / 255, blue: 124.0 / 255, opacity: 1)
+        ],
+        startPoint: .leading,
+        endPoint: .trailing
+    )
+}
+
 @available(macOS 13.0, *)
 extension Binding {
     func onTextChange(_ handler: @escaping (Value) -> Void) -> Binding<Value> {

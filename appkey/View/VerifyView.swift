@@ -32,15 +32,31 @@ struct VerifyView: View {
         
         VStack(spacing: 20) {
             
-            Image("AppKey").frame(width: 300).padding()
+            HStack(spacing: 20) {
+
+                Link(destination: URL(string: "https://cosync.io")!) {
+                    Image("Cosync").resizable().frame(width: 80.0, height: 80.0).padding()
+                }
+
+                Spacer()
+
+                Link(destination: URL(string: "https://appkeyid.com")!) {
+                    Image("AppKey").resizable().frame(width: 80.0, height: 80.0).padding()
+                }
+
+
+            }
+            .padding()
             
-            Spacer().frame(height: 50)
+            Text("Verify your AppKey account using your passkey. Enter your email and confirm the passkey prompt to securely verify your identity.")
+                .padding(.horizontal)
             
             Group {
                 TextField("Handle", text: $email)
                 .textContentType(.emailAddress)
                 .textFieldStyle(RoundedBorderTextFieldStyle())
                 .disableAutocorrection(true)
+                .keyboardType(.emailAddress)
                 .textInputAutocapitalization(.never)
                 .focused($focusedField, equals: .handle)
                 .submitLabel(.send)
@@ -69,23 +85,24 @@ struct VerifyView: View {
                 }
             }
             
-            Button(action: {
-                 
-                 verify()
-                
-            }) {
-                Text("Verify")
-                    .padding(.horizontal)
-                Image(systemName: "arrow.right.square")
+            VStack {
+                Button(action: {
+                    verify()
+                }) {
+                    Text("Verify")
+                        .padding(.horizontal)
+                    Image(systemName: "arrow.right.square")
+                }
+                .font(.system(.title3, design: .rounded))
+                .padding(EdgeInsets(top: 16, leading: 32, bottom: 16, trailing: 32))
+                .foregroundColor(.white)
+                .frame(maxWidth: .infinity)
+                .background(AppStyle.buttonBackground)
+                .clipShape(Capsule())
+                .frame(minWidth: 250)
             }
-            .font(.system(.title3, design: .rounded))
-            .padding(EdgeInsets(top: 16, leading: 32, bottom: 16, trailing: 32))
-            .foregroundColor(.white)
-            .frame(maxWidth: .infinity)
-            .background(.blue)
-            .clipShape(Capsule())
+            .fixedSize(horizontal: true, vertical: false)
         }
-        .fixedSize(horizontal: true, vertical: false)
         
         .onTapGesture {
             if (focusedField != nil) {

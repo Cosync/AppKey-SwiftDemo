@@ -68,7 +68,7 @@ struct LoggedOutView: View {
                            }
                            .padding()
                            .foregroundColor(Color.white)
-                           .background(Color.blue)
+                           .background(AppStyle.buttonBackground)
                            .cornerRadius(8)
                    }
                    .frame(minWidth: 250, maxHeight: .infinity)
@@ -98,7 +98,7 @@ struct LoggedOutView: View {
                            }
                            .padding()
                            .foregroundColor(Color.white)
-                           .background(Color.blue)
+                           .background(AppStyle.buttonBackground)
                            .cornerRadius(8)
                    }
                    .frame(minWidth: 250, maxHeight: .infinity)

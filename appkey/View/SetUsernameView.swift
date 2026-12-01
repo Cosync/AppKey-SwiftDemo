@@ -30,7 +30,7 @@ struct SetUsernameView: View {
                 
                 Spacer()
                 
-                Link(destination: URL(string: "https://appkey.info")!) {
+                Link(destination: URL(string: "https://appkeyid.com")!) {
                     Image("AppKey").resizable().frame(width: 80.0, height: 80.0).padding()
                 }
                 

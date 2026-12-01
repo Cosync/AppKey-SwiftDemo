@@ -46,7 +46,7 @@ struct ProfileView: View {
                 
                 Spacer()
                 
-                Link(destination: URL(string: "https://appkey.info")!) {
+                Link(destination: URL(string: "https://appkeyid.com")!) {
                     Image("AppKey").resizable().frame(width: 80.0, height: 80.0).padding()
                 }
                 
@@ -121,7 +121,7 @@ struct ProfileView: View {
                 .padding(EdgeInsets(top: 16, leading: 32, bottom: 16, trailing: 32))
                 .foregroundColor(.white)
                 .frame(maxWidth: .infinity)
-                .background(.blue)
+                .background(AppStyle.buttonBackground)
                 .clipShape(Capsule())
                 
                 Spacer().frame(height: 50)
