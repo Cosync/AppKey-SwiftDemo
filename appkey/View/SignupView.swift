@@ -9,6 +9,11 @@ import SwiftUI
 import AuthenticationServices
 import os
 import AppKeySwift
+#if os(iOS)
+import UIKit
+#elseif os(macOS)
+import AppKit
+#endif
 
 struct SignupView: View {
     @EnvironmentObject var appState: AppState
@@ -249,11 +254,11 @@ struct SignupView: View {
             }
         }
         .onChange(of: pkManager.errorResponse) {
-            if appState.tabSelection != "Singup" { return }
+            if appState.tabSelection != "Signup" { return }
             print("pkManager.errorResponse \(pkManager.errorResponse ?? "")")
             appState.loading = false
             loadingStatus = pkManager.errorResponse ?? "Invalid Authorization Key"
-            showingAlert.toggle()
+            showingAlert = true
         }
         .alert(isPresented: $showingAlert) {
             
@@ -268,6 +273,7 @@ struct SignupView: View {
     }
     
     
+    @MainActor
     func attestationResponseHandler() async {
          
         do{
@@ -303,13 +309,32 @@ struct SignupView: View {
          
     }
     
+    @MainActor
+    private func signupPresentationAnchor() -> ASPresentationAnchor? {
+        #if os(iOS)
+        return UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .filter { $0.activationState == .foregroundActive }
+            .flatMap { $0.windows }
+            .first { $0.isKeyWindow }
+        #elseif os(macOS)
+        return NSApplication.shared.keyWindow ?? NSApplication.shared.mainWindow
+        #else
+        return nil
+        #endif
+    }
+
+    @MainActor
     func signup() {
+        guard !appState.loading else { return }
+        focusedField = nil
         Task{
             
             if let handleType = apiManager.application?.handleType{
                 if handle.isEmpty {
                     loadingStatus = "Please enter a valid handle"
                     showingAlert.toggle()
+                    return
                     
                 }
                 else if handleType == "email" && !handle.isValidEmail {
@@ -334,28 +359,41 @@ struct SignupView: View {
             loadingStatus = "getting server challenge"
             appState.loading = true
             do {
+                guard let anchor = signupPresentationAnchor() else {
+                    appState.loading = false
+                    loadingStatus = "Unable to present passkey signup. Please try again from the active app window."
+                    showingAlert = true
+                    return
+                }
                 if let response = try await AppKeyAPI.signup(handle: handle, firstName:firstName, lastName:lastName, locale:locale){
                            
                     let userId = response.user.id
                     let keyUserName = response.user.name
                     
                     if let challengeData = response.challenge.decodeBase64Url, let userIdData =  userId.data(using: .utf8) {
-                        pkManager.signUpWith(userName: keyUserName, userId: userIdData, challenge: challengeData, relyingParty:Constants.RELYING_PARTY_ID, anchor: ASPresentationAnchor())
+                        pkManager.signUpWith(userName: keyUserName, userId: userIdData, challenge: challengeData, relyingParty:Constants.RELYING_PARTY_ID, anchor: anchor)
                     }
                     else {
                         appState.loading = false
                         loadingStatus = "Invalid Server Challenge"
                         showingAlert.toggle()
                     }
+                } else {
+                    appState.loading = false
+                    loadingStatus = "Unable to get a signup challenge. Please try again."
+                    showingAlert = true
                 }
-                
-                appState.loading = false
             }
             catch let error as AppKeyError {
                 
                 appState.loading = false
                 loadingStatus = error.message
                 showingAlert.toggle()
+            }
+            catch {
+                appState.loading = false
+                loadingStatus = error.localizedDescription
+                showingAlert = true
             }
         }
     }

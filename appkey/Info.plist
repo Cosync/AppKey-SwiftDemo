@@ -11,7 +11,17 @@
 			<string>AppKeyGoogleLogin</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>Your_Google_URL_Scheme</string>
+				<string>com.googleusercontent.apps.990108157672-utd6gf7eecnnd3o0uomqug6mtci0dfmo</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>AppKeyId</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.990108157672-i0mkd8uikk5gd4l0g1cl5pqoqi0qh71k</string>
 			</array>
 		</dict>
 	</array>
